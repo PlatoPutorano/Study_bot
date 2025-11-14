@@ -1,0 +1,216 @@
+import aiogram
+import random
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+from aiogram import Bot, Dispatcher, executor, types
+import logging
+import os
+import asyncio
+import aioschedule
+
+bot = Bot(token='5916965128:AAFJNyHyJjUJOb7lDX9iltgto-7RJEP-5BM')
+dp = Dispatcher(bot)
+logging.basicConfig(level=logging.INFO)
+
+global the_users_without_dinner
+the_users_without_dinner = []
+
+
+@dp.message_handler(commands=['start', 'help'])
+async def welcome(message:types.Message):
+
+    # Это базовая функция приветствия
+
+    text = '\U0001F62D'
+    global the_users_without_dinner
+    the_users_without_dinner.append(message.from_user.id)
+    keyboard = types.ReplyKeyboardMarkup() # создание нашей клавиатуры с кнопками (переменные с названием button_x кнопики)
+    button_1 = types.KeyboardButton(text="Урок №1")
+    keyboard.add(button_1)
+    button_2 = "Урок №2"
+    keyboard.add(button_2)
+    button_3 = "Урок №3"
+    keyboard.add(button_3)
+    button_4 = "Урок №4"
+    keyboard.add(button_4)
+    button_5 = "Таблица умножения чисел до 20"
+    keyboard.add(button_5)
+    button_6 = "Формулы которые могут понадобится"
+    keyboard.add(button_6)
+    await message.answer("Привет!\n Ты хочешь найти информацию по темам 5-го класса? \n Тогда ты обратился по адресу! \n Меня создал @baltach_the_best")
+    await message.answer("Выбери какой урок тебе нужен." , reply_markup=keyboard) #После этого сообщения у нас появляется клавиатура (за это отвечает reply_markup=keyboard)
+
+
+@dp.message_handler(lambda message: message.text == "Урок №1") # когда нажмёте кнопку Урок №x выходят кнопки видеоурок лекция и задания
+async def lesson1(message:types.Message):
+    keyboard = types.ReplyKeyboardMarkup()
+    button_1 = types.KeyboardButton(text="Видеоурок по теме №1")
+    button_2 = types.KeyboardButton(text="Лекция по теме №1")
+    button_3 = types.KeyboardButton(text="Задания по теме №1")
+    keyboard.add(button_1)
+    keyboard.add(button_2)
+    keyboard.add(button_3)
+    button_7 = "back"
+    keyboard.add(button_7)
+    await message.answer("Выбери что тебе нужно." , reply_markup=keyboard)
+
+
+@dp.message_handler(lambda message: message.text == "Урок №2")
+async def lesson2(message:types.Message):
+    keyboard = types.ReplyKeyboardMarkup()
+    button_1 = types.KeyboardButton(text="Видеоурок по теме №2")
+    button_2 = types.KeyboardButton(text="Лекция по теме №2")
+    button_3 = types.KeyboardButton(text="Задания по теме №2")
+    keyboard.add(button_1)
+    keyboard.add(button_2)
+    keyboard.add(button_3)
+    button_7 = "back"
+    keyboard.add(button_7)
+    await message.answer("Выбери что тебе нужно." , reply_markup=keyboard)
+
+
+@dp.message_handler(lambda message: message.text == "Урок №3")
+async def lesson3(message:types.Message):
+    keyboard = types.ReplyKeyboardMarkup()
+    button_1 = types.KeyboardButton(text="Видеоурок по теме №3")
+    button_2 = types.KeyboardButton(text="Лекция по теме №3")
+    button_3 = types.KeyboardButton(text="Задания по теме №3")
+    keyboard.add(button_1)
+    keyboard.add(button_2)
+    keyboard.add(button_3)
+    button_7 = "back"
+    keyboard.add(button_7)
+    await message.answer("Выбери что тебе нужно." , reply_markup=keyboard)
+
+
+@dp.message_handler(lambda message: message.text == "Урок №4")
+async def lesson4(message:types.Message):
+    keyboard = types.ReplyKeyboardMarkup()
+    button_1 = types.KeyboardButton(text="Видеоурок по теме №4")
+    button_2 = types.KeyboardButton(text="Лекция по теме №4")
+    button_3 = types.KeyboardButton(text="Задания по теме №4")
+    keyboard.add(button_1)
+    keyboard.add(button_2)
+    keyboard.add(button_3)
+    button_7 = "back"
+    keyboard.add(button_7)
+    await message.answer("Выбери что тебе нужно." , reply_markup=keyboard)
+
+
+@dp.message_handler(lambda message: message.text == "Таблица умножения чисел до 20") # Я думаю это понятно
+async def multiply(message:types.Message):
+    await bot.send_photo(message.from_user.id, photo=open('multiply5.jpg', 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == "Видеоурок по теме №1") # Это функция скидывает видеоурок
+async def video1(message:types.Message):
+    await message.answer("https://www.youtube.com/watch?v=tibC0uM1Eno")
+
+
+@dp.message_handler(lambda message:message.text == "Видеоурок по теме №2")
+async def video2(message:types.Message):
+    await message.answer("https://www.youtube.com/watch?v=XQCChCm3jWk")
+
+
+@dp.message_handler(lambda message:message.text == "Видеоурок по теме №3")
+async def video3(message:types.Message):
+    await message.answer("https://www.youtube.com/watch?v=6sX9dG9ZoJ0")
+
+
+@dp.message_handler(lambda message:message.text == "Видеоурок по теме №4")
+async def video4(message:types.Message):
+    await message.answer("https://www.youtube.com/watch?v=0GYQ5IujaZQ")
+
+
+@dp.message_handler(lambda message:message.text == "Лекция по теме №1") # Эта функция скидывает лекцию
+async def lection1(message:types.Message):
+    await bot.send_document(message.from_user.id, document=open('Алгебра5.1.docx' , 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == "Лекция по теме №2")
+async def lection2(message:types.Message):
+    await bot.send_document(message.from_user.id, document=open('Алгебра5.2.docx' , 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == "Лекция по теме №3")
+async def lection3(message:types.Message):
+    await bot.send_document(message.from_user.id, document=open('Алгебра5.3.pdf' , 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == "Лекция по теме №4")
+async def lection4(message:types.Message):
+    await bot.send_document(message.from_user.id, document=open('Алгебра5.4.docx' , 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == "Задания по теме №1") # Эта функция скидывает задания
+async def tasks1(message:types.Message):
+    await message.answer("https://learningapps.org/1684200")
+
+
+@dp.message_handler(lambda message:message.text == "Задания по теме №2")
+async def tasks1(message:types.Message):
+    await message.answer("https://learningapps.org/2671468")
+
+
+@dp.message_handler(lambda message:message.text == "Задания по теме №3")
+async def tasks1(message:types.Message):
+    await message.answer("https://learningapps.org/4750366")
+
+
+@dp.message_handler(lambda message:message.text == "Задания по теме №4")
+async def tasks1(message:types.Message):
+    await message.answer("https://learningapps.org/405408")
+
+
+@dp.message_handler(lambda message:message.text == "Формулы которые могут понадобится")
+async def form(message:types.Message):
+    await bot.send_photo(message.from_user.id, photo=open('formuls.jpg', 'rb'))
+
+
+@dp.message_handler(lambda message:message.text == 'back') # Эта функция позволяет вернуться к клавиатуре кнопок которая выходит после команды /start
+async def back(message:types.message):
+    text = '\U0001F62D'
+    keyboard = types.ReplyKeyboardMarkup()
+    button_1 = types.KeyboardButton(text="Урок №1")
+    keyboard.add(button_1)
+    button_2 = "Урок №2"
+    keyboard.add(button_2)
+    button_3 = "Урок №3"
+    keyboard.add(button_3)
+    button_4 = "Урок №4"
+    keyboard.add(button_4)
+    button_5 = "Таблица умножения чисел до 20"
+    keyboard.add(button_5)
+    button_6 = "Формулы которые могут понадобится"
+    keyboard.add(button_6)
+    await message.answer("Выбери какой урок тебе нужен.", reply_markup=keyboard)
+
+
+@dp.message_handler() # Эта функция отправляет сообщения по таймингу
+async def dinner():
+    global the_users_without_dinner
+    for user in set(the_users_without_dinner):
+        await bot.send_message(chat_id=user, text="Сколько решил сегодня задач?")
+
+
+@dp.message_handler() # Эта функция отправляет сообщения по таймингу
+async def morning():
+    global the_users_without_dinner
+    for user in set(the_users_without_dinner):
+        await bot.send_message(chat_id=user, text="Привет! Какой план на сегодня?")
+
+
+async def scheduler(): # вызывает функции по таймингу
+
+    aioschedule.every().day.at("21:45").do(dinner)
+    aioschedule.every().day.at("10:00").do(morning)
+    while True:
+        await aioschedule.run_pending()
+        await asyncio.sleep(1)
+
+
+async def on_startup(dp): # хз что такое но оно нужно
+    asyncio.create_task(scheduler())
+
+executor.start_polling(dp, on_startup=on_startup)
